@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Am Sorry, My Jigglypuff 🥺</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0813, #2c1122, #4a1525);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.5s ease;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #ffb6c1;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #f0e6ef;
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-yes:hover {
+            background: #ff758f;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background: #6c757d;
+            color: white;
+            position: relative;
+        }
+
+        /* Gift Box Styles */
+        .gift-container {
+            margin: 30px auto;
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gift-box {
+            font-size: 80px;
+            transition: transform 0.1s ease;
+            user-select: none;
+        }
+
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            20% { transform: rotate(-10deg); }
+            40% { transform: rotate(10deg); }
+            60% { transform: rotate(-10deg); }
+            80% { transform: rotate(10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Password Input */
+        .password-section {
+            margin-top: 20px;
+            display: none;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid #ffb6c1;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .error-msg {
+            color: #ff4d6d;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            min-height: 25px;
+        }
+
+        /* Final Letter */
+        .letter-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #ff4d6d;
+            padding: 20px;
+            text-align: left;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            white-space: pre-line;
+        }
+
+        .final-assamese {
+            font-style: italic;
+            color: #ffb6c1;
+            font-weight: bold;
+            margin-top: 20px;
+            border-top: 1px dashed rgba(255,182,193,0.3);
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- SCREEN 1: THE QUESTION -->
+        <div id="screen1" class="screen active">
+            <h2>Myhh jigglypufffff meresee sad hooo? 🥺</h2>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="nextScreen(2)">Yes</button>
+                <button id="noBtn" class="btn-no" onclick="handleNoClick()">No</button>
+            </div>
+            <p id="noWarning" style="color: #ffb6c1; margin-top: 15px; font-size: 0.9rem; display: none;"></p>
+        </div>
+
+        <!-- SCREEN 2: EMOTIONAL LINES -->
+        <div id="screen2" class="screen">
+            <h2>Kya tumhe yaad hai... 💔</h2>
+            <p>Kya tumhe yaad hai hamare woh din jab hum dono kitne enjoy mein rehte hai? Har ek pal kitna perfect hota hai...</p>
+            <p>Phir tum mujhse door kyun hona chahti ho? </p>
+            <p><em>To babe, kya main tumse pyaar nahi karta kya? 🥺</em></p>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="nextScreen(3)">Next ➔</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: GIFT BOX & PASSWORD -->
+        <div id="screen3" class="screen">
+            <h2>A Sorry Gift For You 🎁</h2>
+            <p id="tapInstruction">Is Sorry Gift Box ko <b>3 baar tap</b> karo kholne ke liye...</p>
+            
+            <div class="gift-container" onclick="tapGift()">
+                <div id="giftIcon" class="gift-box">🎁</div>
+            </div>
+
+            <div id="passwordSection" class="password-section">
+                <p style="font-size: 0.95rem; color: #ffb6c1;">To unlock your letter, please enter:</p>
+                <!-- NOTE: Type your correct answer below in the JS logic -->
+                <input type="text" id="passwordInput" placeholder="Hamari Crush Date batao...">
+                <br>
+                <button class="btn-yes" onclick="checkPassword()">Unlock Letter ✨</button>
+                <div id="errorArea" class="error-msg"></div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: THE FINAL LETTER -->
+        <div id="screen4" class="screen">
+            <h2>I am really sorry... ❤️</h2>
+            <div class="letter-box">
+Suno na,
+
+Mujhe pata hai maine tumhe hurt kiya hai, aur shayad mere "sorry" bolne se sab kuch turant theek nahi hoga. Lekin phir bhi main dil se kehna chahta hoon ki mujhe apni galti ka ehsaas hai.
+
+Tum meri zindagi ka woh hissa ho jise main kabhi khona nahi chahta. Jab tum naraz hoti ho na, tab sirf humare beech ki baatein nahi, mera poora din adhura lagta hai. Shayad main har baar perfect boyfriend nahi ban paata, galtiyan kar deta hoon, par ek baat kabhi nahi badlegi — mera pyaar tumhare liye.
+
+Mujhe afsos hai ki meri wajah se tumhari aankhon mein udaasi aayi. Kaash main waqt ko peeche le jaa pata aur woh pal badal deta jahan maine tumhe dukh diya. Tum mere liye sirf ek insaan nahi ho, tum meri aadat ho, meri khushi ho, meri sukoon wali jagah ho.
+
+Agar mumkin ho toh ek baar meri galti ko maaf kar dena. Main vaada karta hoon ki har din tumhe pehle se zyada pyaar, respect aur care dunga. Kyunki sach kahun, tumhare bina sab kuch hote hue bhi kuch bhi nahi lagta.
+
+I am really sorry, meri jigglypufffff. ❤️
+            </div>
+            
+            <p class="final-assamese">
+                I really loveee youuuuu soooo muchhhhhhh kolijaaa moiii tmk use r karone rakha nai kolijaaa muk eri najba peliz kolijaaa 🥺
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        let noCount = 0;
+        let giftTaps = 0;
+
+        // Screen navigation
+        function nextScreen(screenNum) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(`screen${screenNum}`).classList.add('active');
+        }
+
+        // Handle No Button logic
+        function handleNoClick() {
+            noCount++;
+            const noBtn = document.getElementById('noBtn');
+            const warning = document.getElementById('noWarning');
+            
+            if (noCount === 1) {
+                warning.style.display = 'block';
+                warning.innerText = "No kyun? Tum sad ho main jaanta hoon... English mein hona?";
+                // Move button slightly
+                noBtn.style.transform = 'translateX(30px)';
+            } else if (noCount >= 2) {
+                warning.innerText = "Nahi! Tum NO nahi daba sakti, YES hi dabana padega! 😤❤️";
+                noBtn.style.display = 'none'; // Disappear completely so she has to press Yes
+            }
+        }
+
+        // Tap Gift Box Logic
+        function tapGift() {
+            if (giftTaps < 3) {
+                giftTaps++;
+                const giftIcon = document.getElementById('giftIcon');
+                
+                // Shake effect
+                giftIcon.classList.add('shake');
+                setTimeout(() => {
+                    giftIcon.classList.remove('shake');
+                }, 300);
+
+                if (giftTaps === 3) {
+                    document.getElementById('giftIcon').innerText = "🔓";
+                    document.getElementById('tapInstruction').innerText = "Gift box unlocked! Ab niche password dalo.";
+                    document.getElementById('passwordSection').style.display = 'block';
+                }
+            }
+        }
+
+        // Check Password Logic
+        function checkPassword() {
+            const userInput = document.getElementById('passwordInput').value.trim().toLowerCase();
+            const errorArea = document.getElementById('errorArea');
+
+            // --- SET YOUR PASSWORD HERE ---
+            // Abhi ke liye maine "16" rakha hai (jaise 16 march anniversary), tum apni "crush date" ka jo bhi word ya number hai yahan likh sakte ho.
+            // Agar multiple formats allow karne hain toh aise likho: ["16", "16th", "16 march"]
+            const correctAnswers = ["16", "16th", "16 march", "sixteen"]; 
+
+            if (correctAnswers.includes(userInput)) {
+                nextScreen(4);
+            } else {
+                errorArea.innerHTML = "Wrong password... 😭💔 <br> <span style='font-size:0.8rem;'>Mera rota hua dil nahi dekhna toh sahi date dalo!</span>";
+                // Shake input field on error
+                const inputField = document.getElementById('passwordInput');
+                inputField.style.border = "2px solid #ff4d6d";
+            }
+        }
+    </script>
+</body>
+  </html>
+      
